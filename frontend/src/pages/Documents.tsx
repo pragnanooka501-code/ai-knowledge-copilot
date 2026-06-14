@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api/client";
 import { DocumentList } from "../components/DocumentList";
-import { DocumentSummaryModal } from "../components/DocumentSummaryModal";
 import { FileUpload } from "../components/FileUpload";
 import { useAuth } from "../contexts/AuthContext";
 import type { Document } from "../types";
@@ -12,7 +11,6 @@ export function Documents() {
   const [isLoading, setIsLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
-  const [summaryDocId, setSummaryDocId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const loadDocuments = useCallback(async () => {
@@ -89,19 +87,10 @@ export function Documents() {
           <DocumentList
             documents={documents}
             onDelete={handleDelete}
-            onSummarize={setSummaryDocId}
             deletingId={deletingId}
           />
         )}
       </section>
-
-      {summaryDocId && token && (
-        <DocumentSummaryModal
-          documentId={summaryDocId}
-          token={token}
-          onClose={() => setSummaryDocId(null)}
-        />
-      )}
     </div>
   );
 }

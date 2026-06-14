@@ -21,7 +21,6 @@ export interface Document {
   error_message: string | null;
   created_at: string | null;
 }
-
 export interface Conversation {
   id: number;
   title: string;
@@ -47,4 +46,11 @@ export interface Message {
 export interface SendMessageResponse {
   user_message: Message;
   assistant_message: Message;
+}
+
+export interface CrossDocumentQAResponse {
+  question: string;
+  answer: string;
+  sources: MessageSource[];
+  documents_searched: number;
 }

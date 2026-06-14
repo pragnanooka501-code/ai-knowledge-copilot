@@ -112,6 +112,21 @@ export const api = {
 
   deleteConversation: (token: string, conversationId: number) =>
     request<void>(`/api/conversations/${conversationId}`, { method: "DELETE" }, token),
+
+  crossDocumentQA: (token: string, question: string) =>
+    request<any>("/api/qa", {
+      method: "POST",
+      body: JSON.stringify({ question }),
+    }, token),
+
+  semanticSearch: (token: string, query: string) =>
+    request<any>("/api/search", {
+      method: "POST",
+      body: JSON.stringify({ query }),
+    }, token),
 };
 
+  
+
 export { ApiError };
+
